@@ -7,11 +7,11 @@ Cible : l'hébergement gratuit décrit dans `docs/deployment.md`. Les journaux e
 |---|---|---|
 | Liveness | `GET /health/live` | pas de 200 sous 10 s |
 | Readiness | `GET /health/ready` | 503 (base ou stockage injoignable) |
-| Worker Cloudflare `roadmapmentor-keepalive` (10 min) | `/health/live` | pas de ping ~15 min → écran Render « waking up » ; filet GitHub Actions trop irrégulier |
+| Mise en veille Render | première visite après ~15 min sans trafic | écran Render « waking up » de quelques dizaines de secondes : normal, pas un incident |
 | Journaux Render | filtre `"level":"error"` | tout `unhandled_error` ; `api_error` répétés |
-| Jobs | événements du scheduler (`scheduled_job_runs`) | créneau sans ligne `succeeded` après l'heure prévue |
+| Jobs | événements du scheduler (`scheduled_job_runs`) | créneau sans ligne `succeeded` après l'heure prévue ; attendu si l'application était en veille à cette heure |
 
-Le ping keep-alive est le Worker `roadmapmentor-keepalive` (compte Cloudflare R2). Les alertes Render restent à configurer dans la console Render.
+Le Worker `roadmapmentor-keepalive` (compte Cloudflare R2) n'a plus de planification depuis le 2026-12-31 : il sert au réveil manuel. Les alertes Render restent à configurer dans la console Render.
 
 ## Incident : l'application ne répond pas
 1. `/health/live` : KO → déploiement ou instance (Render > Events, redéployer le dernier déploiement sain). OK → étape 2.

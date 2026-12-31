@@ -8,7 +8,8 @@
     "logs": { "enabled": true, "invocation_logs": true },
   },
   "triggers": {
-    "crons": ["*/10 * * * *"],
+    // Aucune planification : réveil manuel seulement (voir README.md).
+    "crons": [],
   },
   "vars": {
     "HEALTH_URL": "https://roadmapmentor.onrender.com/health/live",

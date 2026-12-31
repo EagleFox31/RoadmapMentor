@@ -39,7 +39,7 @@ services:
       - key: AWS_SECRET_ACCESS_KEY
         sync: false
 
-      # Rappels planifiés (RM-011) : le serveur doit rester éveillé (voir le pinger dans le guide).
+      # Rappels planifiés (RM-011) : envoyés seulement si le serveur est éveillé (voir « Mise en veille » dans le guide).
       - key: SCHEDULER_ENABLED
         value: "true"
       - key: SCHEDULER_TIMEZONE

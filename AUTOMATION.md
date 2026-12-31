@@ -12,7 +12,7 @@ Les emails sont envoyés automatiquement :
 - **Mercredi à 10h** : Rappel de mi-semaine
 - **Vendredi à 10h** : Rappel de fin de semaine
 
-**Aucune configuration supplémentaire n'est nécessaire !** Le système fonctionne automatiquement tant que l'application est en ligne.
+**Aucune configuration supplémentaire n'est nécessaire !** Le système fonctionne automatiquement tant que l'application est éveillée. Sur le plan gratuit Render, elle s'endort après ~15 min sans trafic : un rappel dont l'heure tombe pendant la veille n'est pas envoyé ni rattrapé.
 
 ### Fuseau Horaire
 

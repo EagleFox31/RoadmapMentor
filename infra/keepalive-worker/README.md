@@ -1,9 +1,11 @@
-# Keep-alive Render (Worker Cloudflare)
+# Réveil manuel de Render (Worker Cloudflare)
 
-Ping `GET /health/live` toutes les **10 minutes** pour empêcher le plan gratuit Render de s'endormir (timer 15 min). GitHub Actions n'est pas assez régulier pour ça.
+Appelle `GET /health/live` à la demande pour réveiller l'application sur le plan gratuit Render, qui s'endort après ~15 min sans trafic.
+
+La planification (`*/10 * * * *`) a été retirée le 2026-12-31 : le compte Cloudflare gratuit est limité à 5 crons et l'éveil permanent n'est plus nécessaire. Conséquence : les rappels par e-mail du mercredi et du vendredi ne partent que si l'application est éveillée à 10 h (Europe/Paris).
 
 - Worker : `roadmapmentor-keepalive`
-- Cron UTC : `*/10 * * * *`
+- Planification : aucune (`"crons": []`)
 - Cible : `https://roadmapmentor.onrender.com/health/live` (pas `/health/ready` : la base n'est pas prête au cold start)
 
 Déployer (compte Cloudflare déjà utilisé pour R2) :
@@ -12,4 +14,4 @@ Déployer (compte Cloudflare déjà utilisé pour R2) :
 npx wrangler deploy --config infra/keepalive-worker/wrangler.jsonc
 ```
 
-Ping manuel : [https://roadmapmentor-keepalive.lawrynnjennifer.workers.dev/](https://roadmapmentor-keepalive.lawrynnjennifer.workers.dev/)
+Réveil manuel : [https://roadmapmentor-keepalive.lawrynnjennifer.workers.dev/](https://roadmapmentor-keepalive.lawrynnjennifer.workers.dev/)
