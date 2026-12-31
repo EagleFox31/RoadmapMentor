@@ -1,8 +1,8 @@
 name: Keep-alive
 
-# Filet GitHub uniquement. Le waker réel est le Worker Cloudflare
-# infra/keepalive-worker (cron */10 → /health/live). GitHub ne tient pas
-# un rythme de 10 minutes. URL surchargeable via HEALTHCHECK_URL.
+# Ping d'appoint, sans garantie : GitHub ne tient pas un rythme de 10 minutes.
+# Le Worker infra/keepalive-worker n'a plus de planification (réveil manuel).
+# URL surchargeable via HEALTHCHECK_URL.
 on:
   schedule:
     - cron: "*/10 * * * *"
